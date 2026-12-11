@@ -1,0 +1,681 @@
+/* =========================================================================
+   UNIFIED MODALS & FORMS - Consolidated from old-database.css & database.css
+   ========================================================================= */
+
+/* Base Modal Overlay */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    backdrop-filter: blur(2px);
+}
+.popup-overlay.active {
+    display: flex;
+}
+
+/* Base Modal Container */
+.popup-modal {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    width: min(720px, calc(100vw - 24px));
+    max-height: calc(100vh - 40px);
+    box-shadow: 0 10px 30px var(--surface-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+}
+
+/* Modal Header */
+.popup-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--up-dark-green);
+    border-bottom: 5px solid var(--up-yellow);
+    position: relative;
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+}
+.popup-header-title {
+    margin: 0 auto !important;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--white);
+    text-transform: uppercase;
+    text-align: center;
+}
+.popup-header .btn-go-back-view,
+.popup-header .btn-dashboard-back {
+    position: absolute;
+    left: 15px;
+}
+.popup-header .popup-close {
+    position: absolute;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--white);
+    cursor: pointer;
+}
+.popup-header .popup-close:hover {
+    color: var(--up-yellow);
+}
+
+/* Modal Body - Scrollable Content */
+.popup-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 20px;
+    -webkit-overflow-scrolling: touch;
+}
+.popup-body-scroll {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* Modal Footer */
+.popup-footer {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    background: var(--white);
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border-color);
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+}
+
+/* Form Rows */
+.popup-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+.popup-row.align-top {
+    align-items: flex-start;
+}
+.popup-row.align-top label:first-child {
+    margin-top: 2px;
+}
+.popup-row label {
+    width: 160px;
+    min-width: 160px;
+    font-weight: bold;
+    color: var(--black);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    text-align: left; 
+    display: block;  
+}
+
+/* Form Inputs */
+.popup-row select,
+.popup-row input {
+    flex: 1;
+    padding: 8px 10px;
+    min-height: 38px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+.popup-row select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 32px;
+}
+.popup-row select:focus,
+.popup-row input:focus {
+    outline: none;
+    border-color: var(--up-yellow);
+    box-shadow: 0 0 0 4px rgba(255, 173, 15, 0.1);
+}
+
+/* Validation Styles */
+.popup-row .input-invalid,
+.popup-row select.input-invalid + .ts-wrapper .ts-control {
+    border-color: var(--up-terracotta) !important;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15) !important;
+}
+.popup-row .field-error {
+    flex-basis: 100%;
+    margin-left: 170px;
+    padding-left: 8px;
+    margin-top: -6px;
+    color: var(--up-terracotta);
+    font-size: 0.8rem;
+    font-weight: 600;
+    animation: fadeIn 0.2s ease;
+    text-align: left;
+}
+
+#deleteConfirmInput.input-invalid, 
+.delete-password-input.input-invalid {
+    border-color: var(--up-terracotta) !important;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15) !important;
+}
+
+/* Override horizontal margins for stacked column layouts */
+.sys-column-row .field-error,
+.sys-column-row-always .field-error {
+    margin-left: 0;
+    padding-left: 0;
+    text-align: left;
+}
+
+/* Warning Boxes */
+.path-warning-box {
+    display: none;
+    flex-basis: 100%;
+    margin-left: 170px;
+    font-size: 0.85rem;
+    color: var(--up-maroon);
+    font-weight: 600;
+    padding: 8px 12px;
+    background: rgba(123,17,19,0.05);
+    border-left: 3px solid var(--up-maroon);
+    border-radius: 4px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+.conflict-warning-box {
+    color: var(--required);
+    background: rgba(217, 48, 37, 0.05);
+    border-left: 3px solid var(--required);
+    text-align: left
+}
+
+.delete-confirm-box .field-error {
+    margin-left: 0 !important;
+    margin-top: 6px;
+    display: block;
+}
+
+/* Utility Classes */
+.divider-dashed {
+    margin: 15px 0;
+    border: none;
+    border-bottom: 2px dashed var(--border-color);
+}
+.section-subtitle {
+    margin-bottom: 10px;
+    color: var(--up-maroon);
+    font-size: 1rem;
+}
+.filter-radio-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 10px;
+    flex: 1;
+    margin: 10px;
+}
+
+/* =========================================
+   Bulletproof Custom Checkboxes
+   ========================================= */
+
+/* 1. Fix the label container */
+.popup-row label.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    font-weight: 600;
+    color: var(--black);
+    white-space: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+    width: auto;
+    min-width: 0;
+    position: relative;
+}
+
+/* 2. COMPLETELY hide the native, stubborn browser input */
+.popup-row label.checkbox-label input[type="checkbox"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+    height: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 3. Style your custom span to look like the UP-Green box */
+.popup-row label.checkbox-label .custom-checkbox {
+    display: flex !important; /* FORCE Flexbox to handle the centering */
+    align-items: center !important;
+    justify-content: center !important;
+    width: 18px;
+    height: 18px;
+    min-width: 18px; /* Stops flexbox from squishing it */
+    background-color: var(--white);
+    border: 2px solid var(--up-terracotta);
+    border-radius: 3px;
+    margin: 1px 8px 0 0; /* Gap between box and text */
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* 4. Change color when the hidden input is checked */
+.popup-row label.checkbox-label input[type="checkbox"]:checked + .custom-checkbox {
+    background-color: var(--up-terracotta);
+}
+
+/* 5. Draw the crisp white checkmark */
+.popup-row label.checkbox-label input[type="checkbox"]:checked + .custom-checkbox::after {
+    content: '';
+    position: static !important; /* Nuke the absolute positioning */
+    transform: rotate(45deg) !important;
+    margin-top: -2px !important; /* Optical adjustment for the checkmark stem */
+    margin-left: 0 !important;
+    width: 5px;
+    height: 10px;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+}
+
+/* Auto-Fill Checkbox UI */
+.same-address-check {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--dark-gray);
+    font-weight: 600;
+    margin: 0;
+    user-select: none;
+}
+.same-address-check input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background-color: var(--white);
+    border: 2px solid var(--up-dark-green);
+    border-radius: 3px;
+    margin-right: 6px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.same-address-check input[type="checkbox"]:checked {
+    background-color: var(--up-dark-green);
+}
+.same-address-check input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 3px;
+    height: 7px;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+}
+
+/* Delete Modal Styles */
+.delete-warning-text {
+    margin-top: 10px;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    color: var(--black);
+    text-align: left;
+}
+.delete-warning-subtext {
+    color: var(--required);
+    font-size: 0.85rem;
+    font-style: italic;
+    display: block;
+    margin-top: 5px;
+}
+.delete-confirm-box {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    margin-top: 15px;
+    text-align: left;
+}
+.delete-confirm-label {
+    font-size: 0.9rem;
+    color: var(--up-dark-green);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    text-align: left;
+    white-space: normal !important; 
+    word-wrap: break-word;
+    width: 100% !important; 
+    min-width: auto !important;
+}
+#deleteNameDisplay {
+    color: var(--required);
+    user-select: none;
+    word-break: break-word; /* Forces breaks inside long strings if needed */
+}
+.delete-confirm-input-spacing {
+    margin-bottom: 0 !important;
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    border: 1px solid var(--border-color) !important; 
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+    outline: none !important;
+}
+.delete-password-input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: 'Outfit', sans-serif;
+    border: 1px solid var(--border-color) !important; 
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+    outline: none !important;
+    margin-bottom: 0 !important;
+}
+.delete-password-input:focus,
+.delete-confirm-input-spacing:focus {
+    border-color: var(--up-yellow);
+    box-shadow: 0 0 0 4px rgba(255, 173, 15, 0.1);
+}
+
+/* =========================================================================
+   SYSTEM DATA MANAGER SPECIFIC CLASSES
+   ========================================================================= */
+
+.sys-data-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* System Data Manager Label & Dropdown */
+.sys-table-selector-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+.sys-table-selector-container label {
+    width: 160px;
+    min-width: 160px;
+    font-weight: bold;
+    color: var(--black);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    margin-bottom: 0; 
+}
+.sys-table-selector-container .ts-wrapper {
+    flex: 1;
+}
+.sys-table-selector-container .ts-control {
+    cursor: pointer !important;
+}
+.sys-table-selector-container .ts-control > input {
+    display: inline-block !important;
+    caret-color: transparent !important;
+}
+
+#systemDataOverlay .popup-body {
+    overflow-y: auto;
+    max-height: calc(85vh - 70px); 
+}
+
+#systemDataOverlay .popup-modal {
+    width: min(900px, 95vw); 
+    transition: height 0.3s ease; 
+}
+
+.sys-data-grid-container {
+    display: none;
+    margin-top: 15px; 
+}
+
+.sys-sort-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 200px; /* Locks the width so it stops expanding */
+    min-width: 200px;
+}
+
+.sys-sort-container .ts-wrapper {
+    width: 100%; 
+}
+
+.sys-sort-container .ts-control {
+    padding-left: 35px !important;
+}
+
+.sys-sort-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--up-dark-green);
+    font-size: 0.9rem;
+    pointer-events: none; 
+    z-index: 5;
+}
+
+.sys-sort-container select {
+    padding: 8px 30px 8px 35px; 
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-family: 'Outfit', sans-serif;
+    color: var(--dark-gray);
+    font-weight: 600;
+    cursor: pointer;
+    background-color: var(--white);
+    outline: none;
+}
+
+.sys-sort-container select:focus {
+    border-color: var(--up-yellow);
+    box-shadow: 0 0 0 3px rgba(255, 173, 15, 0.1);
+}
+
+.sys-modal-custom {
+    width: min(500px, 95vw);
+}
+
+.sys-column-row {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+}
+.sys-column-row.active {
+    display: flex;
+}
+
+.sys-column-row-always {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.sys-label-full {
+    width: 100%;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--black);
+    font-size: 0.9rem;
+    text-align: left !important;   
+}
+
+.sys-input-full {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.sys-record-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start !important;
+    text-align: left !important;
+    margin-bottom: 8px;
+    padding: 12px;
+    background: #fdfdfd;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    border-left: 4px solid var(--up-dark-green);
+    transition: all 0.2s;
+}
+.sys-record-card:hover {
+    background: var(--white);
+    border-left-color: var(--up-yellow);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.sys-record-card .record-info {
+    text-align: left !important;
+    width: 100%;
+}
+.sys-parent-text {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--light-gray);
+    font-weight: 600;
+}
+
+.sys-empty-state {
+    color: var(--light-gray);
+    font-style: italic;
+    padding: 20px;
+    text-align: center;
+}
+
+.sys-error-state {
+    color: var(--required);
+    text-align: center;
+    padding: 20px;
+}
+
+.sys-loading-state {
+    text-align: center;
+    padding: 20px;
+}
+
+.sys-loading-icon {
+    font-size: 2rem;
+    color: var(--up-dark-green);
+}
+
+/* =========================================================================
+   SPECIAL MODAL OVERRIDES
+   ========================================================================= */
+
+/* System Data CRUD Overlay - Higher Z-Index */
+#systemDataOverlay {
+    z-index: 10004; /* Base system data manager */
+}
+
+#sysCrudOverlay {
+    z-index: 10005; /* Add/Edit form for system data */
+}
+
+/* Delete Overlay MUST be higher than all System Data modals */
+#deleteOverlay {
+    z-index: 10020 !important; 
+}
+
+/* MICRO-MODALS (Confirmations & Warnings) 
+   Must be the absolute highest layer so they never get trapped behind forms
+*/
+#confirmDeleteOverlay,
+#confirmSaveOverlay,
+#unsavedChangesOverlay,
+#cancelImportOverlay,
+#importConfirmOverlay {
+    z-index: 10030 !important;
+}
+
+/* View Modal - Asymmetric Layout */
+#viewOverlay .popup-modal {
+    width: min(1150px, 95vw) !important;
+    max-width: 95vw !important;
+    height: min(85vh, calc(100vh - 24px)) !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden !important;
+}
+#viewOverlay .popup-body {
+    flex: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-light) !important;
+    overflow: hidden;
+    min-height: 0;
+    text-align: left;
+}
+
+/* Import Modal Overrides */
+.modal-confirm-text {
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 20px 0;
+    color: var(--dark-gray);
+}
+.modal-confirm-subtext {
+    font-size: 0.9rem;
+    color: var(--required);
+    font-style: italic;
+}
+
+/* =========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================= */
+
+@media (max-width: 768px) {
+    .popup-modal {
+        width: 95vw;
+        max-height: 90vh;
+    }
+
+    .popup-row label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .popup-row .field-error {
+        margin-left: 0;
+    }
+
+    .path-warning-box {
+        margin-left: 0;
+    }
+
+    .sys-data-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sys-table-selector-container label {
+        font-size: 0.85rem;
+    }
+}
+
+/* Anti-Aliasing Bleed Fix */
+.popup-modal { background: transparent !important; }
+.popup-body, .popup-footer { background-color: var(--white); }
+#viewOverlay .popup-body { background-color: var(--bg-light) !important; }
+.popup-modal > :first-child { border-top-left-radius: var(--radius-md) !important; border-top-right-radius: var(--radius-md) !important; }
+.popup-modal > :last-child { border-bottom-left-radius: var(--radius-md) !important; border-bottom-right-radius: var(--radius-md) !important; }

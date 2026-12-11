@@ -1,0 +1,36 @@
+/* Dropzone v5.9.3 core container compatibility rules for Admin Gallery upload zones */
+.dropzone {
+    box-sizing: border-box;
+    min-height: 150px;
+    border: 2px dashed var(--border-color);
+    background: var(--bg-light);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dropzone:hover,
+.dropzone.dz-drag-hover {
+    border-color: var(--up-dark-green);
+    background: rgba(9, 68, 36, 0.04);
+}
+
+.dropzone .dz-message {
+    text-align: center;
+    margin: 1.5em 0;
+    color: var(--light-gray);
+    font-weight: 500;
+}
+
+.dropzone .dz-message i {
+    font-size: 2.2rem;
+    color: var(--up-maroon);
+    margin-bottom: 10px;
+    display: block;
+}
