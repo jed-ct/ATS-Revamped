@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ats-revamped-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-postgres}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-alumnitraceradmin}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - ats_pgdata:/var/lib/postgresql/data
+      - ./backend/db/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Uncomment once Spring Boot endpoints are implemented:
+  # backend:
+  #   build: ./backend
+  #   container_name: ats-revamped-backend
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   environment:
+  #     DB_HOST: db
+  #     DB_PORT: 5432
+  #     DB_NAME: ${DB_NAME:-postgres}
+  #     DB_USER: ${DB_USER:-postgres}
+  #     DB_PASSWORD: ${DB_PASSWORD:-alumnitraceradmin}
+  #     ATS_CORS_ORIGINS: http://localhost:3000
+  #   ports:
+  #     - "8080:8080"
+
+volumes:
+  ats_pgdata:

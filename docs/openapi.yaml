@@ -1,0 +1,356 @@
+openapi: 3.1.0
+info:
+  title: UPB Alumni Tracer System API
+  version: 1.0.0
+  description: REST API contract for the Spring Boot backend serving the ATS-Revamped Next.js frontend.
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local Spring Boot development server
+tags:
+  - name: Auth
+  - name: Analytics
+  - name: News
+  - name: FeaturedAlumni
+  - name: Gallery
+  - name: Reference
+  - name: Survey
+  - name: AdminDatabase
+  - name: AdminSystemData
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate admin user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+                rememberMe: { type: boolean, default: false }
+      responses:
+        "200": { description: Authenticated }
+        "401": { description: Invalid credentials }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: End admin session and clear remember_me token
+      responses:
+        "200": { description: Logged out }
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Return current authenticated admin user
+      responses:
+        "200": { description: Active admin session }
+        "401": { description: Unauthenticated }
+  /auth/verify-password:
+    post:
+      tags: [Auth]
+      summary: Verify admin password prior to destructive delete
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string }
+      responses:
+        "200": { description: Validation result }
+
+  /analytics/options:
+    get:
+      tags: [Analytics]
+      summary: Return distinct graduation years and filter option lists
+      responses:
+        "200": { description: Filter options payload }
+  /analytics/kpi:
+    get:
+      tags: [Analytics]
+      summary: Return Total Graduates, Avg Time to Graduate, Employment Rate, Dropout Rate
+      responses:
+        "200": { description: KPI metrics }
+  /analytics/annual-graduates:
+    get:
+      tags: [Analytics]
+      summary: Graduate count grouped by graduation year
+      responses:
+        "200": { description: Annual series }
+  /analytics/colleges:
+    get:
+      tags: [Analytics]
+      summary: Graduate count grouped by UPB college
+      responses:
+        "200": { description: College distribution }
+  /analytics/degrees:
+    get:
+      tags: [Analytics]
+      summary: Graduate count grouped by UPB degree
+      responses:
+        "200": { description: Degree distribution }
+  /analytics/degree-types:
+    get:
+      tags: [Analytics]
+      summary: Graduate count grouped by degree type
+      responses:
+        "200": { description: Degree type distribution }
+  /analytics/latin-honors:
+    get:
+      tags: [Analytics]
+      summary: Graduate count grouped by latin honor distinction
+      responses:
+        "200": { description: Latin honors distribution }
+  /analytics/employment-status:
+    get:
+      tags: [Analytics]
+      summary: Graduate count grouped by employment status
+      responses:
+        "200": { description: Employment status distribution }
+  /analytics/map:
+    get:
+      tags: [Analytics]
+      summary: Geographic alumni counts (world, national, regional)
+      responses:
+        "200": { description: Map points }
+  /analytics/map/alumni:
+    get:
+      tags: [Analytics]
+      summary: Admin list of alumni at a clicked map location
+      responses:
+        "200": { description: Alumni list for location }
+        "401": { description: Unauthorized }
+  /analytics/export:
+    post:
+      tags: [Analytics]
+      summary: Generate PDF, XLSX, or XLS analytics report with embedded chart snapshots
+      responses:
+        "200": { description: Binary report download }
+        "401": { description: Unauthorized }
+
+  /news:
+    get:
+      tags: [News]
+      summary: List paginated news articles
+      responses:
+        "200": { description: Paginated news }
+    post:
+      tags: [News]
+      summary: Create news article (Admin)
+      responses:
+        "201": { description: Created }
+  /news/{id}:
+    get:
+      tags: [News]
+      summary: Get single news article
+      responses:
+        "200": { description: News article }
+        "404": { description: Not found }
+    put:
+      tags: [News]
+      summary: Update news article (Admin)
+      responses:
+        "200": { description: Updated }
+    delete:
+      tags: [News]
+      summary: Delete news article with admin password confirmation
+      responses:
+        "200": { description: Deleted }
+  /news/{id}/images/{slot}:
+    delete:
+      tags: [News]
+      summary: Remove a single image slot from a news article (Admin)
+      responses:
+        "200": { description: Removed }
+
+  /featured-alumni:
+    get:
+      tags: [FeaturedAlumni]
+      summary: List paginated featured alumni spotlights
+      responses:
+        "200": { description: Paginated featured alumni }
+    post:
+      tags: [FeaturedAlumni]
+      summary: Create featured alumni spotlight (Admin)
+      responses:
+        "201": { description: Created }
+  /featured-alumni/{id}:
+    get:
+      tags: [FeaturedAlumni]
+      summary: Get single featured alumni spotlight
+      responses:
+        "200": { description: Featured alumnus }
+        "404": { description: Not found }
+    put:
+      tags: [FeaturedAlumni]
+      summary: Update featured alumni spotlight (Admin)
+      responses:
+        "200": { description: Updated }
+    delete:
+      tags: [FeaturedAlumni]
+      summary: Delete featured alumni spotlight with password confirmation
+      responses:
+        "200": { description: Deleted }
+  /featured-alumni/{id}/image:
+    delete:
+      tags: [FeaturedAlumni]
+      summary: Remove profile photo from featured alumnus (Admin)
+      responses:
+        "200": { description: Removed }
+
+  /gallery/albums:
+    get:
+      tags: [Gallery]
+      summary: List paginated photo albums with hover-slideshow previews and available years
+      responses:
+        "200": { description: Paginated albums }
+    post:
+      tags: [Gallery]
+      summary: Create album with initial photos (Admin)
+      responses:
+        "201": { description: Created }
+  /gallery/albums/{id}:
+    get:
+      tags: [Gallery]
+      summary: Get album details and photos
+      responses:
+        "200": { description: Album detail }
+    put:
+      tags: [Gallery]
+      summary: Update album title and event date (Admin)
+      responses:
+        "200": { description: Updated }
+    delete:
+      tags: [Gallery]
+      summary: Delete album with password confirmation (supports verifyOnly)
+      responses:
+        "200": { description: Deleted or password verified }
+  /gallery/albums/{id}/photos:
+    post:
+      tags: [Gallery]
+      summary: Upload additional photos to an album (Admin)
+      responses:
+        "201": { description: Added }
+  /gallery/photos/{photoId}/caption:
+    patch:
+      tags: [Gallery]
+      summary: Update photo caption (Admin)
+      responses:
+        "200": { description: Updated }
+  /gallery/photos/{photoId}:
+    delete:
+      tags: [Gallery]
+      summary: Delete photo with password confirmation (auto-promotes cover)
+      responses:
+        "200": { description: Deleted }
+  /gallery/photos/check-duplicate:
+    post:
+      tags: [Gallery]
+      summary: Check if uploaded image filename matches an existing gallery photo
+      responses:
+        "200": { description: Duplicate check result }
+
+  /reference/survey-options:
+    get:
+      tags: [Reference]
+      summary: Return all reference tables needed by the public survey
+      responses:
+        "200": { description: Reference options }
+  /reference/upb-degrees:
+    get:
+      tags: [Reference]
+      summary: List UPB degrees for a college
+      responses:
+        "200": { description: Degree list }
+  /reference/upb-specializations:
+    get:
+      tags: [Reference]
+      summary: List UPB majors and minors for a degree
+      responses:
+        "200": { description: Majors and minors }
+  /reference/autosuggest:
+    get:
+      tags: [Reference]
+      summary: University or degree autosuggestions
+      responses:
+        "200": { description: Suggestions }
+
+  /survey/check-student-id:
+    get:
+      tags: [Survey]
+      summary: Check whether a formatted UP student ID already exists
+      responses:
+        "200": { description: Existence flag }
+  /survey/submissions:
+    post:
+      tags: [Survey]
+      summary: Submit complete 4-page alumni tracer survey transactionally
+      responses:
+        "201": { description: Submission saved }
+
+  /admin/alumni/filter-options:
+    get:
+      tags: [AdminDatabase]
+      summary: Load filter dropdown options for Admin Database dashboard
+      responses:
+        "200": { description: Filter options }
+  /admin/alumni:
+    get:
+      tags: [AdminDatabase]
+      summary: Search, filter, sort, and paginate alumni cards
+      responses:
+        "200": { description: Paginated alumni cards }
+    post:
+      tags: [AdminDatabase]
+      summary: Create new alumnus basic record
+      responses:
+        "201": { description: Created }
+  /admin/alumni/{id}:
+    get:
+      tags: [AdminDatabase]
+      summary: Fetch full composite alumnus profile
+      responses:
+        "200": { description: Full profile }
+    put:
+      tags: [AdminDatabase]
+      summary: Update alumnus basic record
+      responses:
+        "200": { description: Updated }
+    delete:
+      tags: [AdminDatabase]
+      summary: Cascade delete alumnus with password confirmation
+      responses:
+        "200": { description: Deleted }
+  /admin/alumni/import:
+    post:
+      tags: [AdminDatabase]
+      summary: Bulk import alumni from CSV, XLSX, or XLS spreadsheets
+      responses:
+        "200": { description: Import summary }
+  /admin/system-data/{table}:
+    get:
+      tags: [AdminSystemData]
+      summary: List records in a reference/academic lookup table
+      responses:
+        "200": { description: System records }
+    post:
+      tags: [AdminSystemData]
+      summary: Create record in a lookup table
+      responses:
+        "201": { description: Created }
+  /admin/system-data/{table}/{id}:
+    put:
+      tags: [AdminSystemData]
+      summary: Update record in a lookup table
+      responses:
+        "200": { description: Updated }
+    delete:
+      tags: [AdminSystemData]
+      summary: Delete record from a lookup table with password confirmation
+      responses:
+        "200": { description: Deleted }
